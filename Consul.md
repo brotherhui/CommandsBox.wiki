@@ -89,7 +89,7 @@ cp discover /home/ubuntu/gocode/bin
 
 consul agent -bind="172.29.27.82" -advertise="172.29.27.82" -datacenter="dc1" -data-dir="/opt/consul" -node="cassandra-172.29.27.82" -server=false -retry-join "provider=k8s label_selector=\"component=consul-development-ac2-system-consul\" kubeconfig=/home/ubuntu/kube-config-development namespace=ac2-system" 
 
-consul agent -bind="172.29.27.82" -advertise="172.29.27.82" -datacenter="dc1" -data-dir="/opt/consul" -node="cassandra-172.29.27.82" -server=false -retry-join "provider=k8s label_selector=\"app=consul,component=server\ host_network=true" kubeconfig=/home/ubuntu/kube-config-development namespace=ac2-system" 
+consul agent -bind="172.29.27.82" -advertise="172.29.27.82" -datacenter="dc1" -data-dir="/opt/consul" -node="cassandra-172.29.27.82" -server=false -retry-join "provider=k8s label_selector=\"app=consul,component=server\" host_network=true kubeconfig=/home/ubuntu/kube-config-development namespace=ac2-system" 
 
 
 mkdir -p $GOPATH/src/github.com/hashicorp
