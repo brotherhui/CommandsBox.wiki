@@ -1,0 +1,44 @@
+网卡使用双网卡：NAT 和 host-only
+Vi /etc/sysconfig/network-scripts/ifcfg-eth03
+
+TYPE=Ethernet
+BOOTPROTO=dhcp
+DEFROUTE=yes
+PEERDNS=yes
+PEERROUTES=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=no
+IPV6_AUTOCONF=no
+IPV6_DEFROUTE=no
+IPV6_PEERDNS=no
+IPV6_PEERROUTES=no
+IPV6_FAILURE_FATAL=no
+NAME=enp0s3
+DEVICE=enp0s3
+UUID=c5a917e9-d53d-43f2-98e1-b1fd9f789a62
+ONBOOT=yes
+
+
+Vi /etc/sysconfig/network-scripts/ifcfg-eth08
+ 
+TYPE=Ethernet
+BOOTPROTO=static
+DEFROUTE=yes
+PEERDNS=yes
+PEERROUTES=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=no
+IPV6_AUTOCONF=no
+IPV6_DEFROUTE=no
+IPV6_PEERDNS=no
+IPV6_PEERROUTES=no
+IPV6_FAILURE_FATAL=no
+NAME=enp0s8
+DEVICE=enp0s8
+ONBOOT=yes
+IPADDR=10.67.31.100
+NETMASK=255.255.255.0
+
+
+最后
+service network restart
