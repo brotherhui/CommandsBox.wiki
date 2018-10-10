@@ -36,7 +36,7 @@ echo 'export GOPATH=$HOME/go' >> ~/.bashrc
 echo 'export PATH=$PATH:$GOROOT/bin:$GOPATH/bin' >> ~/.bashrc
 apt-get install -y golang
 
-172.29.29.234
+
 systemctl restart consul_agent
 journalctl -fu consul_agent
 vi /etc/consul.d/agent.json
