@@ -37,12 +37,15 @@ echo 'export PATH=$PATH:$GOROOT/bin:$GOPATH/bin' >> ~/.bashrc
 apt-get install -y golang
 
 
+
+vi /etc/consul.d/agent.json
+
 systemctl restart consul_agent
 journalctl -fu consul_agent
-vi /etc/consul.d/agent.json
-systemctl daemon-reload
 
 /etc/systemd/system
+vi 
+systemctl daemon-reload
 sudo su root
 apt-get remove golang --purge
 wget https://storage.googleapis.com/golang/go1.7.3.linux-amd64.tar.gz
