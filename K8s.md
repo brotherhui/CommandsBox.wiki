@@ -75,3 +75,8 @@ kubectl exec -it grafana-monitor-583003f-ac2-system-59c79d77c-dmqf6  -n ac2-syst
 kubectl exec -it grafana-monitor-e3221c0-ac2-system-57b6648d6-rv4c6 -n ac2-system /bin/bash
 
 
+kubectl config view
+
+kubectl config set-credentials consul-admin --username=consul-development-ac2-system-consul --kubeconfig=/root/kube-config-development2
+
+
