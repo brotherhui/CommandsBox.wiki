@@ -1,3 +1,4 @@
+```
 ## 操作k8s
 export KUBECONFIG=/home/jenkins/.kube/kubeconfig_production 
 kubectl run --namespace ac2-system test --restart=Never --rm --tty -i --image java:8-jdk --command -- bash
@@ -49,7 +50,7 @@ kubectl -n ac2-system describe secret $(kubectl -n ac2-system get secret | grep 
 kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-system -o yaml | grep ca.crt: | awk '{print $2}' > /root/ca.crt
 kubectl config set-cluster consul.development.hps.ac2.io --server=https://api.k8s.development.hps.ac2.io --certificate-authority=/root/ca.crt --embed-certs=true --kubeconfig=/root/kube-config-development3
 kubectl config set-context consul.development.hps.ac2.io --cluster=consul.development.hps.ac2.io --user=consul-user  --kubeconfig=/root/kube-config-development3
-kubectl config set-credentials consul-user --token=$(kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-system -o jsonpath={.data.token} | base64 -d) --username=consul-development-ac2-system-consul --kubeconfig=/root/kube-config-development3
+kubectl config set-credentials consul-development-ac2-system-consul --token=$(kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-system -o jsonpath={.data.token} | base64 -d) --username=consul-development-ac2-system-consul --kubeconfig=/root/kube-config-development3
 kubectl config use-context consul.development.hps.ac2.io  --kubeconfig=/root/kube-config-development3
 kubectl config current-context
 
@@ -124,4 +125,5 @@ echo "test_tcp 2234 $(date +%s)" | nc cassandra-graphite.ac2-system 9109
 kubectl exec -it grafana-monitor-583003f-ac2-system-59c79d77c-dmqf6  -n ac2-system /bin/bash
 kubectl exec -it grafana-monitor-e3221c0-ac2-system-57b6648d6-rv4c6 -n ac2-system /bin/bash
 
+```
 
