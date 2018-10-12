@@ -1,0 +1,1 @@
+openssl x509 -in ca.crt -inform der -outform pem -out cert.pem
