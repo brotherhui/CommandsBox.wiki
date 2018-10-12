@@ -7,6 +7,6 @@ kops create cluster \
   --zones=ap-southeast-2a \
   ${NAME}
 
-docker run --rm -v `pwd`:/host aquasec/kube-bench:latest install
+
 openssl rsa -in MYKEY.pem -pubout > MYKEY.pub
 ssh-keygen -f MYKEY.pub -i -m PKCS8 
