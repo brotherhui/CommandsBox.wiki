@@ -47,7 +47,7 @@ https://www.ibm.com/developerworks/community/blogs/fe25b4ef-ea6a-4d86-a629-6f87c
 kubectl -n ac2-system describe secret $(kubectl -n ac2-system get secret | grep consul-development-ac2-system-consul-token-qzxt4 | awk '{print $1}') | grep token: | awk '{print $2}' 
 
 #### 创建kubeconfig文件
-kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-system -o yaml | grep ca.crt: | awk '{print $2}' > /root/ca.crt
+kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-system -o yaml | grep ca.crt: | awk '{print $2}' | xargs | base64 -d > /root/ca.crt
 kubectl config set-cluster consul.development.hps.ac2.io --server=https://api.k8s.development.hps.ac2.io --certificate-authority=/root/ca.crt --embed-certs=true --kubeconfig=/root/kube-config-development3
 
 kubectl config set-context consul.development.hps.ac2.io --cluster=consul.development.hps.ac2.io --user=consul-development-ac2-system-consul  --kubeconfig=/root/kube-config-development3
