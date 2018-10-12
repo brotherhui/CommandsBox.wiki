@@ -49,8 +49,12 @@ kubectl -n ac2-system describe secret $(kubectl -n ac2-system get secret | grep 
 #### 创建kubeconfig文件
 kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-system -o yaml | grep ca.crt: | awk '{print $2}' > /root/ca.crt
 kubectl config set-cluster consul.development.hps.ac2.io --server=https://api.k8s.development.hps.ac2.io --certificate-authority=/root/ca.crt --embed-certs=true --kubeconfig=/root/kube-config-development3
-kubectl config set-context consul.development.hps.ac2.io --cluster=consul.development.hps.ac2.io --user=consul-user  --kubeconfig=/root/kube-config-development3
+
+kubectl config set-context consul.development.hps.ac2.io --cluster=consul.development.hps.ac2.io --user=consul-development-ac2-system-consul  --kubeconfig=/root/kube-config-development3
+
 kubectl config set-credentials consul-development-ac2-system-consul --token=$(kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-system -o jsonpath={.data.token} | base64 -d) --username=consul-development-ac2-system-consul --kubeconfig=/root/kube-config-development3
+
+##### 用不到这个
 kubectl config use-context consul.development.hps.ac2.io  --kubeconfig=/root/kube-config-development3
 kubectl config current-context
 
