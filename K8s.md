@@ -77,11 +77,17 @@ kubectl exec -it grafana-monitor-e3221c0-ac2-system-57b6648d6-rv4c6 -n ac2-syste
 ## 操作kubeconfig
 kubectl config view
 https://www.ibm.com/developerworks/community/blogs/fe25b4ef-ea6a-4d86-a629-6f87ccf4649e/entry/Configuring_the_Kubernetes_CLI_by_using_service_account_tokens1?lang=en
-#### 获取token
-kubectl -n ac2-system describe secret $(kubectl -n ac2-system get secret | grep consul-development-ac2-system-consul-token-qzxt4 | awk '{print $1}') | grep token: | awk '{print $2}'
-转义后
-kubectl -n ac2-system describe secret \$(kubectl -n ac2-system get secret | grep consul-development-ac2-system-consul-token-qzxt4 | awk '{print \$1}') | grep token: | awk '{print \$2}'
 
+#### 获取token
+kubectl -n ac2-system describe secret $(kubectl -n ac2-system get secret | grep consul-development-ac2-system-consul-token-qzxt4 | awk '{print $1}') | grep token: | awk '{print $2}' 
+
+kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-system -o yaml | grep ca.crt: | awk '{print $2}' > /root/ca.crt
+
+kubectl config set-cluster consul.development.hps.ac2.io --server=https://api.k8s.development.hps.ac2.io --certificate-authority=/root/ca.crt --embed-certs=true --kubeconfig=/root/kube-config-development3
+kubectl config set-context consul.development.hps.ac2.io --cluster=consul.development.hps.ac2.io --user=consul-user  --kubeconfig=/root/kube-config-development3
+kubectl config set-credentials consul-user --token=$(kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-system -o jsonpath={.data.token} | base64 -d) --username=consul-development-ac2-system-consul --kubeconfig=/root/kube-config-development3
+kubectl config use-context consul.development.hps.ac2.io  --kubeconfig=/root/kube-config-development3
+kubectl config current-context
 
 其他相关命令* 
 kubectl config set-credentials consul-admin --username=consul-development-ac2-system-consul --kubeconfig=/root/kube-config-development2 
@@ -90,17 +96,17 @@ cat ${ADMIN_CONFIG} | grep certificate-authority-data | cut -d: -f2 | xargs | ba
 cat ${ADMIN_CONFIG} | grep client-certificate-data | cut -d: -f2 | xargs | base64 -d > /root/.kube/${VPC_NAME}/kubelet.crt
 cat ${ADMIN_CONFIG}| grep client-key-data | cut -d: -f2 | xargs | base64 -d > /root/.kube/${VPC_NAME}/kubelet.key
 
-# Create the Cluster
+#### Create the Cluster
 kubectl config set-cluster ${VPC_NAME}-k8s \
 --server=https://api.k8s.${VPC_NAME}.${CLUSTER}.${DOMAIN} \
 --certificate-authority=/root/.kube/${VPC_NAME}/ca.crt
 
-# Create the credentials
+#### Create the credentials
 kubectl config set-credentials admin-${VPC_NAME} \
 --client-certificate=/root/.kube/${VPC_NAME}/kubelet.crt \
 --client-key=/root/.kube/${VPC_NAME}/kubelet.key
 
-# Create the context
+#### Create the context
 kubectl config set-context ${VPC_NAME}-k8s --cluster=${VPC_NAME}-k8s --user=admin-${VPC_NAME}
 
 
