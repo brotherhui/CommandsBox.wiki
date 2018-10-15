@@ -109,3 +109,7 @@ unzip consul_1.2.3_linux_amd64.zip
 
 
 yum install -y net-tools
+
+set +x; curl --request PUT --data 'cat /root/kube-config-development3' http://consul-ui.development/v1/kv/k8s/consul_kube_config
+
+curl -ks http://consul-ui.development/v1/kv/k8s/consul_kube_config | jq -r '.[0] .Value' | base64 -d
