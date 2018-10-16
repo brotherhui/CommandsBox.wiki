@@ -1,4 +1,4 @@
-
+```
 helm upgrade --install --namespace ac2-system --version 0.0.1 --set-string environment=development,domain=hps.ac2.io consul-development-ac2-system consul
 helm delete consul-development-ac2-system --purge
 
@@ -106,6 +106,8 @@ make dev
 wget https://releases.hashicorp.com/consul/1.2.3/consul_1.2.3_linux_amd64.zip
 yum install unzip
 unzip consul_1.2.3_linux_amd64.zip 
+
+```
 
 
 yum install -y net-tools
