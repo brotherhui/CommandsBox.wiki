@@ -102,13 +102,6 @@ ssh-keygen -f MYKEY.pub -i -m PKCS8
 sudo su root
 
 
-helm list
-
-helm delete  prometheus-cassandra-ac2-system --purge
-
-helm upgrade --install --namespace ac2-system --version 0.0.2 --set-string environment=development,domain=hps.ac2.io prometheus-cassandra-ac2-system prometheus-cassandra
-helm test prometheus-cassandra-ac2-system
-
 
 kubectl get deployment -n ac2-system
 
