@@ -27,5 +27,14 @@ sudo yum install socat
 [root@master-192 bin]# helm version
 Client: &version.Version{SemVer:"v2.8.2", GitCommit:"a80231648a1473929271764b920a8e346f6de844", GitTreeState:"clean"}
 Server: &version.Version{SemVer:"v2.8.2", GitCommit:"a80231648a1473929271764b920a8e346f6de844", GitTreeState:"clean"}
+
+
+helm list
+
+helm delete  prometheus-cassandra-ac2-system --purge
+
+helm upgrade --install --namespace ac2-system --version 0.0.2 --set-string environment=development,domain=hps.ac2.io prometheus-cassandra-ac2-system prometheus-cassandra
+helm test prometheus-cassandra-ac2-system
+
 ```
 
