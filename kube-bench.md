@@ -1,4 +1,4 @@
-
+```
 docker run --rm -v `pwd`:/host aquasec/kube-bench:latest install
 
 docker run --pid=host aquasec/kube-bench:latest master
