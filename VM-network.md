@@ -1,3 +1,4 @@
+```
 网卡使用双网卡：NAT 和 host-only
 Vi /etc/sysconfig/network-scripts/ifcfg-eth03
 
