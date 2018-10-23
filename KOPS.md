@@ -15,6 +15,8 @@ openssl rsa -in MYKEY.pem -pubout > MYKEY.pub
 ssh-keygen -f MYKEY.pub -i -m PKCS8 
 
 
+
+
 sudo su root
 kubectl config use-context development-k8s
 kubectl get clusterrolebinding jenkins-user -o yaml
