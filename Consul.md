@@ -92,9 +92,6 @@ cp discover /home/ubuntu/gocode/bin
 
 consul agent -bind="172.29.27.82" -advertise="172.29.27.82" -datacenter="dc1" -data-dir="/opt/consul" -node="cassandra-172.29.27.82" -server=false -retry-join "provider=k8s label_selector=\"component=consul-development-ac2-system-consul\" kubeconfig=/home/ubuntu/kube-config-development namespace=ac2-system" 
 
-consul agent -bind="172.29.27.82" -advertise="172.29.27.82" -datacenter="dc1" -data-dir="/opt/consul" -node="cassandra-172.29.27.82" -server=false -retry-join "provider=k8s label_selector=\"app=consul,component=server\" host_network=true kubeconfig=/home/ubuntu/kube-config-development namespace=ac2-system" 
-
-
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
@@ -103,15 +100,16 @@ make tools
 make dev
 不好用。。。
 
+#成功安装
 wget https://releases.hashicorp.com/consul/1.2.3/consul_1.2.3_linux_amd64.zip
 yum install unzip
 unzip consul_1.2.3_linux_amd64.zip 
 
-```
-
+consul agent -bind="172.29.27.82" -advertise="172.29.27.82" -datacenter="dc1" -data-dir="/opt/consul" -node="cassandra-172.29.27.82" -server=false -retry-join "provider=k8s label_selector=\"app=consul,component=server\" host_network=true kubeconfig=/home/ubuntu/kube-config-development namespace=ac2-system" 
 
 yum install -y net-tools
 
 set +x; curl --request PUT --data 'cat /root/kube-config-development3' http://consul-ui.development/v1/kv/k8s/consul_kube_config
 
 curl -ks http://consul-ui.development/v1/kv/k8s/consul_kube_config | jq -r '.[0] .Value' | base64 -d
+```
