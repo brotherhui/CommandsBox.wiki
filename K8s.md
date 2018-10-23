@@ -51,6 +51,7 @@ kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-syste
 kubectl config set-cluster consul.development.hps.ac2.io --server=https://api.k8s.development.hps.ac2.io --certificate-authority=/root/ca.crt --embed-certs=true --kubeconfig=/root/kube-config-development3
 
 kubectl config set-context consul.development.hps.ac2.io --cluster=consul.development.hps.ac2.io --user=consul-development-ac2-system-consul  --kubeconfig=/root/kube-config-development3
+kubectl config use-context consul.development.hps.ac2.io --kubeconfig=/root/kube-config-development3
 
 kubectl config set-credentials consul-development-ac2-system-consul --token=$(kubectl get secret consul-development-ac2-system-consul-token-qzxt4 -n ac2-system -o jsonpath={.data.token} | base64 -d) --username=consul-development-ac2-system-consul --kubeconfig=/root/kube-config-development3
 
