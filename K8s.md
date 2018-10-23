@@ -80,9 +80,14 @@ kubectl config set-credentials admin-${VPC_NAME} \
 kubectl config set-context ${VPC_NAME}-k8s --cluster=${VPC_NAME}-k8s --user=admin-${VPC_NAME}
 
 
+kubectl run --namespace ac2-system test --restart=Never --rm --tty -i --image java:8-jdk --command -- bash
 
 
-sudo su root
+kubectl exec -it test -n ac2-system /bin/bash
+apt-get update --fix-missing
+apt-get install -y netcat
+apt-get install -y telnet
+apt-get install -y curl
 
 
 
