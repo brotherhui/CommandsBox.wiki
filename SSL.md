@@ -19,6 +19,7 @@ openssl x509 -outform der -in certificate.pem -out certificate.der
 将包含私钥和证书的PKCS＃12文件(.pfx .p12)转换为PEM
 
 openssl pkcs12 -in keyStore.pfx -out keyStore.pem -nodes
+ openssl pkcs12 -in ewallet.p12 -out _gov_au.key -nocerts -nodes
 
 You can add -nocerts to only output the private key or add -nokeys to only output the certificates.
 将PEM证书文件和私钥转换为PKCS＃12(.pfx .p12)
