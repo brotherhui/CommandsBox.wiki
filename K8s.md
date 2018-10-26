@@ -90,6 +90,47 @@ apt-get install -y telnet
 apt-get install -y curl
 
 
+apiVersion: apps/v1beta2
+kind: Deployment
+metadata:
+ name: simple-deployment
+ namespace: default
+ labels:
+   k8s-app: simple
+spec:
+ selector:
+   matchLabels:
+     k8s-app: simple
+ replicas: 3
+ template:
+   metadata:
+     labels:
+       k8s-app: simple
+   spec:
+     containers:
+       - name: nginx
+         image: quay.io/coreos/example-app:v1.0
+         ports:
+           - name: http
+             containerPort: 80
+
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: simple-service
+  namespace: default
+  annotations:
+    external-dns.alpha.kubernetes.io/hostname: xxxx.xxx.com
+    service.beta.kubernetes.io/aws-load-balancer-internal: 0.0.0.0/0
+spec:
+  selector:
+    k8s-app: simple
+  ports:
+  - protocol: TCP
+    port: 80
+  type: LoadBalancer
+
 
 
 ```
