@@ -190,3 +190,22 @@ NET格式是与旧的Netscape服务器和Microsoft IIS .key文件兼容的格式
 以RSAPublicKey格式输出私钥的公共部分：
 
   openssl rsa -in key.pem -RSAPublicKey_out -out pubkey.pem
+
+
+
+# nginx 生成自签的ssl证书
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/nginx/ssl/nginx.key -out /etc/nginx/ssl/nginx.crt
+server {
+        listen 443 ssl;
+
+        root /usr/share/nginx/html;
+        index index.html index.htm;
+
+        server_name your_domain.com;
+        ssl_certificate /etc/nginx/ssl/nginx.crt;
+        ssl_certificate_key /etc/nginx/ssl/nginx.key;
+
+        location / {
+                try_files $uri $uri/ =404;
+        }
+}
