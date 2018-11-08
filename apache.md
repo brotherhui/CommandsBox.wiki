@@ -21,3 +21,8 @@ sudo a2enmod proxy_connect
 sudo a2enmod proxy_html
 
 sudo a2ensite proxy-ssl-host.conf
+
+/etc/apache2
+
+tail -f /var/log/apache2/access.log
+tail -f /var/log/apache2/error.log
