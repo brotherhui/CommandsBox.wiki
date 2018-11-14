@@ -10,7 +10,9 @@ nginx -c nginx.conf
 nginx -t
 
 
-#### 重新添加模块
+#### 重新添加模块, nginx vts
+https://github.com/vozlt/nginx-module-vts
+
 nginx -V
 mv /usr/sbin/nginx /usr/sbin/nginx.20181114
 cp -r /etc/nginx /etc/nginx.20181114
@@ -34,3 +36,4 @@ objs/nginx -t
 objs/nginx -V
 cp -f objs/nginx /usr/sbin/ 
 nginx -s reload
+
