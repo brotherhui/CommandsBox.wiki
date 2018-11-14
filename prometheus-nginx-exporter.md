@@ -52,5 +52,5 @@ https://github.com/hnlq715/nginx-vts-exporter
 4 make docker
 5 docker images
 6 docker run  -ti --rm --env NGINX_STATUS="https://localhost/status/format/json" nginx-vts-exporter:master
-7  nginx-vts-exporter -nginx.scrape_uri=http://localhost/status/format/json
+7   nginx-vts-exporter -nginx.scrape_uri=https://localhost/status/format/json
 8 access http://192.168.135.111:9913/metrics
