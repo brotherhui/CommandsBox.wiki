@@ -27,6 +27,30 @@ cp -f objs/nginx /usr/sbin/
 nginx -s reload
 
 #### 在nginx 中配置
-https://github.com/vozlt/nginx-module-vts
+http {
+    vhost_traffic_status_zone;
+
+    ...
+
+    server {
+
+        ...
+
+        location /status {
+            vhost_traffic_status_display;
+            vhost_traffic_status_display_format html;
+        }
+    }
+}
 
 #### 安装promethues vts exporter
+https://github.com/hnlq715/nginx-vts-exporter
+
+1 go get github.com/hnlq715/nginx-vts-exporter
+2 /root/go/src/github.com/hnlq715/nginx-vts-exporter
+3 make
+4 make docker
+5 docker images
+6 docker run  -ti --rm --env NGINX_STATUS="https://localhost/status/format/json" nginx-vts-exporter:master
+7  nginx-vts-exporter -nginx.scrape_uri=http://localhost/status/format/json
+8 access http://192.168.135.111:9913/metrics
