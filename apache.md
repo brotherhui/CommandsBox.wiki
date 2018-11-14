@@ -26,3 +26,6 @@ sudo a2ensite proxy-ssl-host.conf
 
 tail -f /var/log/apache2/access.log
 tail -f /var/log/apache2/error.log
+
+
+#安装server-status
