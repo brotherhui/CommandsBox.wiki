@@ -2,3 +2,11 @@ openssl x509 -in ca.crt -inform der -outform pem -out cert.pem
 
 # 查看CPU核数
 cat /proc/cpuinfo | grep ^processor /proc/cpuinfo | wc -l
+
+#矫正时间
+Debian系统安装NTP校时包：
+1    apt-get install ntpdate
+CentOS系统安装NTP校时包：
+1    yum install ntp
+校时命令：
+1    ntpdate cn.pool.ntp.org
