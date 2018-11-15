@@ -49,8 +49,5 @@ https://github.com/hnlq715/nginx-vts-exporter
 1 go get github.com/hnlq715/nginx-vts-exporter
 2 /root/go/src/github.com/hnlq715/nginx-vts-exporter
 3 make
-4 make docker
-5 docker images
-6 docker run  -ti --rm --env NGINX_STATUS="https://localhost/status/format/json" nginx-vts-exporter:master
-7   nginx-vts-exporter -nginx.scrape_uri=https://localhost/status/format/json
-8 access http://192.168.135.111:9913/metrics
+4  nginx-vts-exporter -nginx.scrape_uri=https://localhost/status/format/json
+5 access http://192.168.135.111:9913/metrics
