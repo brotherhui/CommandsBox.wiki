@@ -37,3 +37,5 @@ objs/nginx -V
 cp -f objs/nginx /usr/sbin/ 
 nginx -s reload
 
+# NTP服务器时间
+for n in {1..7};do /usr/sbin/ntpdate ntp$n.aliyun.com;sleep 1;done
