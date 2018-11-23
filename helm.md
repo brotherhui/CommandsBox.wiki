@@ -31,10 +31,10 @@ Server: &version.Version{SemVer:"v2.8.2", GitCommit:"a80231648a1473929271764b920
 
 helm list
 
-helm delete  prometheus-cassandra-ac2-system --purge
+helm delete  prometheus-cassandra-xxx-system --purge
 
-helm upgrade --install --namespace ac2-system --version 0.0.2 --set-string environment=development,domain=hps.ac2.io prometheus-cassandra-ac2-system prometheus-cassandra
-helm test prometheus-cassandra-ac2-system
+helm upgrade --install --namespace xxx-system --version 0.0.2 --set-string environment=development,domain=hps.xxx.io prometheus-cassandra-xxx-system prometheus-cassandra
+helm test prometheus-cassandra-xxx-system
 
 ```
 
