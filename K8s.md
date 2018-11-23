@@ -46,6 +46,41 @@ https://www.ibm.com/developerworks/community/blogs/fe25b4ef-ea6a-4d86-a629-6f87c
 #### 获取token
 kubectl -n xxx-system describe secret $(kubectl -n xxx-system get secret | grep consul-development-xxx-system-consul-token-qzxt4 | awk '{print $1}') | grep token: | awk '{print $2}' 
 
+## 如何做RBAC
+
+#### 创建用户 sevice account
+vi 一个yaml文件如下
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prague-pentester1
+  namespace: xxx-system
+
+---
+kind: ClusterRole
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: external-tester
+rules:
+  - apiGroups: ["*"]
+    resources: ["*"]
+    verbs: ["get", "list","watch"]
+
+---
+kind: ClusterRoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: prague-pentester1-binding
+subjects:
+  - kind: ServiceAccount
+    name: prague-pentester1
+    namespace: xxx-system
+roleRef:
+  kind: ClusterRole
+  name: external-tester
+  apiGroup: rbac.authorization.k8s.io
+
 #### 创建用户的 kubeconfig文件
 kubectl get secret pentester1-token-48tkz -n xxx-system -o yaml | grep ca.crt: | awk '{print $2}' | xargs | base64 -d > /root/ca.crt
 kubectl config set-cluster k8s.development.xxx.io --server=https://api.k8s.development.xxx.io --certificate-authority=/root/ca.crt --embed-certs=true --kubeconfig=/root/kube-config-pentester1
