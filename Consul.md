@@ -1,36 +1,36 @@
 ```
-helm upgrade --install --namespace ac2-system --version 0.0.1 --set-string environment=development,domain=hps.ac2.io consul-development-ac2-system consul
-helm delete consul-development-ac2-system --purge
+helm upgrade --install --namespace xxx-system --version 0.0.1 --set-string environment=development,domain=xxx.io consul-development-xxx-system consul
+helm delete consul-development-xxx-system --purge
 
-kubectl exec -it consul-development-ac2-system-0 -n ac2-system /bin/sh
+kubectl exec -it consul-development-xxx-system-0 -n xxx-system /bin/sh
 
-kubectl delete pod elasticsearch-ac2-system-elasticsearch-client-5dd4d75b5c-bhdt7  -n ac2-system --grace-period=0 --force
-kubectl get pod -n ac2-system | grep Unknown | cut -f1 -d " " > pods.report
-cat pods.report | while read CMD; do     kubectl delete pod $CMD  -n ac2-system --grace-period=0 --force;  done
+kubectl delete pod elasticsearch-xxx-system-elasticsearch-client-5dd4d75b5c-bhdt7  -n xxx-system --grace-period=0 --force
+kubectl get pod -n xxx-system | grep Unknown | cut -f1 -d " " > pods.report
+cat pods.report | while read CMD; do     kubectl delete pod $CMD  -n xxx-system --grace-period=0 --force;  done
 
-kubectl get event -n ac2-system
+kubectl get event -n xxx-system
 
-kubectl get pod -n ac2-system | grep Terminating| cut -f1 -d " " > pods.report
-cat pods.report | while read CMD; do     kubectl delete pod $CMD  -n ac2-system --grace-period=0 --force;  done
+kubectl get pod -n xxx-system | grep Terminating| cut -f1 -d " " > pods.report
+cat pods.report | while read CMD; do     kubectl delete pod $CMD  -n xxx-system --grace-period=0 --force;  done
 
 
-curl http://consul.development.hps.ac2.io/v1/catalog/nodes >payload.json
+curl http://consul.development.xxx.io/v1/catalog/nodes >payload.json
 
 curl \
     --request PUT \
     --data @payload.json \
-    http://consul.development.hps.ac2.io/v1/catalog/register
+    http://consul.development.xxx.io/v1/catalog/register
 
 curl \
     --request PUT \
     --data @catelog_service.json \
-    http://consul.development.hps.ac2.io/v1/catalog/register
+    http://consul.development.xxx.io/v1/catalog/register
 
 
-curl -k https://consul.security.hps.ac2.io/v1/snapshot?dc=ap-southeast-2 -o snapshot.tgz
-curl  --request PUT --data-binary @snapshot.tgz http://consul.development.hps.ac2.io/v1/snapshot
+curl -k https://consul.security.xxx.io/v1/snapshot?dc=ap-southeast-2 -o snapshot.tgz
+curl  --request PUT --data-binary @snapshot.tgz http://consul.development.xxx.io/v1/snapshot
 
-/bin/consul agent -ui -domain=consul -data-dir=/var/lib/consul -server -bootstrap-expect=3 -disable-keyring-file -bind=0.0.0.0 -advertise=100.99.235.20 -retry-join consul-development-ac2-system-1.consul-development-ac2-system.ac2-system.svc -retry-join consul-development-ac2-system-2.consul-development-ac2-system.ac2-system.svc -client=0.0.0.0 -dns-port=8600 -http-port=8500
+/bin/consul agent -ui -domain=consul -data-dir=/var/lib/consul -server -bootstrap-expect=3 -disable-keyring-file -bind=0.0.0.0 -advertise=100.99.235.20 -retry-join consul-development-xxx-system-1.consul-development-xxx-system.xxx-system.svc -retry-join consul-development-xxx-system-2.consul-development-xxx-system.xxx-system.svc -client=0.0.0.0 -dns-port=8600 -http-port=8500
 echo 'export GOROOT=/usr/local/go/bin/go' >> ~/.bashrc
 echo 'export GOPATH=$HOME/go' >> ~/.bashrc
 echo 'export PATH=$PATH:$GOROOT/bin:$GOPATH/bin' >> ~/.bashrc
@@ -90,7 +90,7 @@ cd /home/ubuntu/gocode/src/github.com/hashicorp/go-discover/cmd/discover
 go build
 cp discover /home/ubuntu/gocode/bin
 
-consul agent -bind="172.29.27.82" -advertise="172.29.27.82" -datacenter="dc1" -data-dir="/opt/consul" -node="cassandra-172.29.27.82" -server=false -retry-join "provider=k8s label_selector=\"component=consul-development-ac2-system-consul\" kubeconfig=/home/ubuntu/kube-config-development namespace=ac2-system" 
+consul agent -bind="172.29.27.82" -advertise="172.29.27.82" -datacenter="dc1" -data-dir="/opt/consul" -node="cassandra-172.29.27.82" -server=false -retry-join "provider=k8s label_selector=\"component=consul-development-xxx-system-consul\" kubeconfig=/home/ubuntu/kube-config-development namespace=xxx-system" 
 
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
@@ -105,7 +105,7 @@ wget https://releases.hashicorp.com/consul/1.2.3/consul_1.2.3_linux_amd64.zip
 yum install unzip
 unzip consul_1.2.3_linux_amd64.zip 
 
-consul agent -bind="172.29.27.82" -advertise="172.29.27.82" -datacenter="dc1" -data-dir="/opt/consul" -node="cassandra-172.29.27.82" -server=false -retry-join "provider=k8s label_selector=\"app=consul,component=server\" host_network=true kubeconfig=/home/ubuntu/kube-config-development namespace=ac2-system" 
+consul agent -bind="172.29.27.82" -advertise="172.29.27.82" -datacenter="dc1" -data-dir="/opt/consul" -node="cassandra-172.29.27.82" -server=false -retry-join "provider=k8s label_selector=\"app=consul,component=server\" host_network=true kubeconfig=/home/ubuntu/kube-config-development namespace=xxx-system" 
 
 yum install -y net-tools
 
