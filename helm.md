@@ -33,7 +33,7 @@ helm list
 
 helm delete  prometheus-cassandra-xxx-system --purge
 
-helm upgrade --install --namespace xxx-system --version 0.0.2 --set-string environment=development,domain=hps.xxx.io prometheus-cassandra-xxx-system prometheus-cassandra
+helm upgrade --install --namespace xxx-system --version 0.0.2 --set-string environment=development,domain=xxx.io prometheus-cassandra-xxx-system prometheus-cassandra
 helm test prometheus-cassandra-xxx-system
 
 ```
