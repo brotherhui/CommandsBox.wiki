@@ -49,7 +49,7 @@ kubectl -n xxx-system describe secret $(kubectl -n xxx-system get secret | grep 
 ## 如何做RBAC
 
 #### 创建用户 sevice account
-vi 一个yaml文件如下
+vi 一个yaml文件如下， 然后kubectl apply -f init-k8s.yaml
 
 apiVersion: v1
 kind: ServiceAccount
