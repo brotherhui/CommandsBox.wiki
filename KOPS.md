@@ -12,12 +12,14 @@ kops create cluster \
   ${NAME}
 docker run --rm -v `pwd`:/host aquasec/kube-bench:latest install
 
+# VPC version 
+openssl rsa -in hps_development_key.pem -pubout > tmp.public.pub
+ssh-keygen -f tmp.public.pub -i -m PKCS8 > public.pub
+export SUBNET_ID=subnet-932a63da # replace with your subnet id
+export SUBNET_CIDR=172.30.27.0/24 # replace with your subnet CIDR
+export SUBNET_IDS=$SUBNET_IDS # replace with your comma separated subnet ids
+kops create cluster --dns private --zones=ap-southeast-2a --vpc=${VPC_ID} --subnets={SUBNET_IDS} --state ${KOPS_STATE_STORE} --ssh-public-key="/root/public.pub" --dns-zone=production.xxxx.io --associate-public-ip=false ${NAME}
 
 
 
 
-sudo su root
-kubectl config use-context development-k8s
-kubectl get clusterrolebinding jenkins-user -o yaml
-kubectl apply -f init-k8s.yaml
-```
