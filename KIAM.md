@@ -32,3 +32,10 @@ spec:
 kubectl apply -f server.yaml
 kubectl apply -f server-rbac.yaml
 kubectl apply -f agent.yaml
+
+6. add annotation to the used namespace
+kind: Namespace
+metadata:
+ name: iam-example
+ annotations:
+   iam.amazonaws.com/permitted: ".*"
