@@ -20,7 +20,13 @@ To
             path: /etc/ssl/certs
 
 4. change server.yaml
-
+https://github.com/uswitch/kiam/issues/25#issuecomment-412550429
+add this under 
+spec:
+      tolerations:
+      - effect: NoSchedule
+        key: node-role.kubernetes.io/master
+        operator: Exists
 
 5. apply the files
 kubectl apply -f server.yaml
