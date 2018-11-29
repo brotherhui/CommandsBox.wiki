@@ -19,3 +19,6 @@ To
             path: /etc/ssl/certs
 
 4. apply the files
+kubectl apply -f server.yaml
+kubectl apply -f server-rbac.yaml
+kubectl apply -f agent.yaml
