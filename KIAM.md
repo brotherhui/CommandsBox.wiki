@@ -1,0 +1,21 @@
+https://github.com/uswitch/kiam#deploying-to-kubernetes
+
+1. create certs
+https://github.com/uswitch/kiam/blob/master/docs/TLS.md
+
+2. https://github.com/uswitch/kiam/tree/master/deploy download it
+3. modify both agent and server
+        - name: ssl-certs
+          hostPath:
+            # for AWS linux or RHEL distros
+            # path: /etc/pki/ca-trust/extracted/pem/
+            path: /usr/share/ca-certificates
+
+To 
+        - name: ssl-certs
+          hostPath:
+            # for AWS linux or RHEL distros
+            # path: /etc/pki/ca-trust/extracted/pem/
+            path: /etc/ssl/certs
+
+4. apply the files
