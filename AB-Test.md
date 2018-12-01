@@ -43,4 +43,9 @@ Options are:
                     (SSL3, TLS1, TLS1.1, TLS1.2 or ALL)
 
 
-ab -c 10 -n 200 https://192.168.135.111/actuator/health
+ab -c 10 -n 200 https://192.168.135.111/actuator/health/
+
+apt-get install apache2-utils 
+
+
+
