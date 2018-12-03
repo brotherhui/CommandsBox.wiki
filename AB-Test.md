@@ -47,5 +47,7 @@ ab -c 10 -n 200 https://192.168.135.111/actuator/health/
 
 apt-get install apache2-utils 
 
+nslookup hello.development.v3.ac2.io
+
 
 
