@@ -75,3 +75,14 @@ cp -f objs/nginx /usr/sbin/
 nginx -s reload
 
 
+# nginx jdomain
+mkdir /root/ngx_upstream_jdomain
+cd /root/ngx_upstream_jdomain
+git clone git://github.com/wdaike/ngx_upstream_jdomain.git
+cd /root/nginxsrc/nginx-1.10.3
+./configure --prefix=/etc/nginx --with-cc-opt='-g -O2 -fPIE -fstack-protector-strong -Wformat -Werror=format-security -Wdate-time -D_FORTIFY_SOURCE=2' --with-ld-opt='-Wl,-Bsymbolic-functions -fPIE -pie -Wl,-z,relro -Wl,-z,now' --prefix=/usr/share/nginx --conf-path=/etc/nginx/nginx.conf --http-log-path=/var/log/nginx/access.log --error-log-path=/var/log/nginx/error.log --lock-path=/var/lock/nginx.lock --pid-path=/run/nginx.pid --http-client-body-temp-path=/var/lib/nginx/body --http-fastcgi-temp-path=/var/lib/nginx/fastcgi --http-proxy-temp-path=/var/lib/nginx/proxy --http-scgi-temp-path=/var/lib/nginx/scgi --http-uwsgi-temp-path=/var/lib/nginx/uwsgi --with-debug --with-pcre-jit --with-ipv6 --with-http_ssl_module --with-http_stub_status_module --with-http_realip_module --with-http_auth_request_module --with-http_addition_module --with-http_dav_module --with-http_geoip_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_image_filter_module --with-http_v2_module --with-http_sub_module --with-http_xslt_module --with-stream --with-stream_ssl_module --with-mail --with-mail_ssl_module --with-threads --add-module=/root/ngx_http_var_request_speed/ngx_http_var_request_speed --add-module=/root/nginx-vts-module/nginx-module-vts --add-module=/root/ngx_upstream_jdomain/ngx_upstream_jdomain
+make -j2
+objs/nginx -t 
+objs/nginx -V
+cp -f objs/nginx /usr/sbin/ 
+nginx -s reload
