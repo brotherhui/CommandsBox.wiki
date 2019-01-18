@@ -11,3 +11,7 @@ CentOS系统安装NTP校时包：
 1    yum install ntp
 校时命令：
 1    ntpdate cn.pool.ntp.org
+
+
+dos2unix entrypoint.sh
+sed -i 's/^M//g' entrypoint.sh
