@@ -16,7 +16,7 @@ yum -y install libjpeg libjpeg-devel libpng libpng-devel freetype freetype-devel
 yum -y install curl-devel
 yum -y install libxslt-devel
 
-./configure --enable-fpm --with-mysqli
+./configure --enable-fpm --with-mysqli --with-gd
 make
 sudo make install
 
