@@ -154,5 +154,7 @@ echo "<?php phpinfo(); ?>" >> /etc/nginx/html/index.php
 curl http://localhost:9090
 到这一步以后php的环境就配好了
 ```
+5. 安装postgresql
+https://www.drupal.org/docs/8/install/step-3-create-a-database#create-a-database-using-postgresql
 
 
