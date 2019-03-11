@@ -17,9 +17,13 @@ yum -y install curl-devel
 yum -y install libxslt-devel
 
 ./configure --enable-fpm --with-mysqli
-
 make
 sudo make install
+
+yum -y install http://rpms.famillecollet.com/enterprise/remi-release-7.rpm && \
+    yum -y install \
+        httpd \
+        php73 php73-php php73-php-bcmath php73-php-common php73-php-gd php73-php-intl php73-php-json php73-php-mbstring php73-php-mcrypt php73-php-pgsql php73-php-mysqlnd php73-php-pdo php73-php-pecl-mysql php73-php-pecl-xmldiff php73-php-pecl-zip php73-php-xml php73-php-xmlrpc php73-php-opcache php73-runtime php73-php-pecl-crypto php73-php-process php73-php-cli
 
 cp php.ini-development /usr/local/php/php.ini
 cp /usr/local/etc/php-fpm.d/www.conf.default /usr/local/etc/php-fpm.d/www.conf
