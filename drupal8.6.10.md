@@ -8,6 +8,7 @@ mkdir drupal8.6.10
 从这里找一个最新的镜像 http://php.net/get/php-7.3.3.tar.gz/from/a/mirror
 wget http://au1.php.net/get/php-7.3.3.tar.gz/from/this/mirror
 mv mirror php-7.3.3.tar.gz
+tar zxf php-7.3.3.tar.gz
 cd php-7.3.3
 
 yum -y install libjpeg libjpeg-devel libpng libpng-devel freetype freetype-devel libxml2 libxml2-devel MySQL pcre-devel
@@ -41,6 +42,7 @@ group = www-data
 # add user and group
 groupadd -g 33 www-data
 useradd -g www-data www-data -u 1000
+usermod -g root www-data
 
 Edit /usr/local/etc/php-fpm.conf document introduced * .conf part, change to the correct path include = / usr / local / etc / php-fpm.d / *. Conf
 vim /usr/local/etc/php-fpm.conf set path to 
@@ -134,7 +136,7 @@ server {
 
     location ~ \.php$ {
          fastcgi_index   index.php;
-         fastcgi_pass    127.0.0.1:9000;
+         fastcgi_pass    127.0.0.1:9090;
          include         fastcgi_params;
          fastcgi_param   SCRIPT_FILENAME    $document_root$fastcgi_script_name;
          fastcgi_param   SCRIPT_NAME        $fastcgi_script_name;
@@ -195,3 +197,9 @@ createdb --encoding=UNICODE --owner=postgres drupal
 \q
 exit
 
+6. 安装drupal
+cd 
+wget https://ftp.drupal.org/files/projects/drupal-8.6.10.tar.gz
+tar zxf drupal-8.6.10.tar.gz
+
+Then change conf in nginx
