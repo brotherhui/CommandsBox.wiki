@@ -153,7 +153,7 @@ rm /etc/nginx/html/index.html
 echo "<?php phpinfo(); ?>" >> /etc/nginx/html/index.php
 curl http://localhost:9090
 到这一步以后php的环境就配好了
-```
+
 5. 安装postgresql
 1、添加RPM
 yum install https://download.postgresql.org/pub/repos/yum/9.5/redhat/rhel-7-x86_64/pgdg-centos95-9.5-2.noarch.rpm
@@ -167,6 +167,23 @@ systemctl enable postgresql-9.5.service
 systemctl start postgresql-9.5.service
 6、查看版本
 psql --version
+7、修改密码
+su - postgres
+psql -U postgres
+ALTER USER postgres WITH PASSWORD '123456'
+\q 退出
+exit
 
+8、开启远程访问
+vi /var/lib/pgsql/9.5/data/postgresql.conf
+修改#listen_addresses = 'localhost'  为  listen_addresses='*'
+9、信任远程连接
+vi /var/lib/pgsql/9.5/data/pg_hba.conf
 
-
+修改如下内容，信任指定服务器连接
+# IPv4 local connections:
+host    all            all      127.0.0.1/32      ident
+host    all            all      192.168.137.1/32（需要连接的服务器IP）  trust
+host    all            all      0.0.0.0/0（用密码登陆）  md5
+10、重启
+systemctl restart postgresql-9.5.service
