@@ -187,3 +187,11 @@ host    all            all      192.168.137.1/32（需要连接的服务器IP）
 host    all            all      0.0.0.0/0（用密码登陆）  md5
 10、重启
 systemctl restart postgresql-9.5.service
+
+11. 创建一个drupal数据库
+su - postgres
+psql -U postgres
+createdb --encoding=UNICODE --owner=postgres drupal
+\q
+exit
+
