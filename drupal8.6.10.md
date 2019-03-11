@@ -22,6 +22,8 @@ sudo make install
 
 cp php.ini-development /usr/local/php/php.ini
 cp /usr/local/etc/php-fpm.d/www.conf.default /usr/local/etc/php-fpm.d/www.conf
+vi /usr/local/etc/php-fpm.d/www.conf
+change port 9000 to 9090 (请注意这里的端口号要跟nginx里配置的保持一致)
 cp sapi/fpm/php-fpm.conf /usr/local/etc/php-fpm.conf
 cp sapi/fpm/php-fpm /usr/local/bin
 Locate cgi.fix_pathinfo= and modify it as follows:
@@ -198,8 +200,18 @@ createdb --encoding=UNICODE --owner=postgres drupal
 exit
 
 6. 安装drupal
-cd 
+cd /root/drupal8.6.10/
 wget https://ftp.drupal.org/files/projects/drupal-8.6.10.tar.gz
 tar zxf drupal-8.6.10.tar.gz
+
+根据这个https://www.drupal.org/docs/user_guide/en/install-manual.html
+cd /root/drupal8.6.10/drupal-8.6.10
+php core/scripts/drupal quick-start standard
+
+可能得到这个错误
+In install.core.inc line 2289:
+  PHP extensions: Disabled
+  Array
+
 
 Then change conf in nginx
