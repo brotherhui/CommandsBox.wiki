@@ -1,4 +1,5 @@
 #Centos环境中的安装
+https://www.drupal.org/docs/8/install
 ```
 1. 安装nginx
 please follow this https://github.com/brotherhui/CommandsBox/wiki/nginx
@@ -22,8 +23,6 @@ sudo make install
 
 cp php.ini-development /usr/local/php/php.ini
 cp /usr/local/etc/php-fpm.d/www.conf.default /usr/local/etc/php-fpm.d/www.conf
-vi /usr/local/etc/php-fpm.d/www.conf
-change port 9000 to 9090 (请注意这里的端口号要跟nginx里配置的保持一致)
 cp sapi/fpm/php-fpm.conf /usr/local/etc/php-fpm.conf
 cp sapi/fpm/php-fpm /usr/local/bin
 Locate cgi.fix_pathinfo= and modify it as follows:
@@ -138,7 +137,7 @@ server {
 
     location ~ \.php$ {
          fastcgi_index   index.php;
-         fastcgi_pass    127.0.0.1:9090;
+         fastcgi_pass    127.0.0.1:9000;
          include         fastcgi_params;
          fastcgi_param   SCRIPT_FILENAME    $document_root$fastcgi_script_name;
          fastcgi_param   SCRIPT_NAME        $fastcgi_script_name;
@@ -213,5 +212,21 @@ In install.core.inc line 2289:
   PHP extensions: Disabled
   Array
 
+解决这个问题：
+
+vi /usr/local/php/php.ini
+zend_extension=php_opcache to the end the file.
+
+On the same php.ini file, remove the ';' from the following settings:
+
+opcache.enable=1
+opcache.memory_consumption=64 
+opcache.max_wasted_percentage=5
+opcache.use_cwd=1
+
+ps aux| grep fpm
+kill all fpm processers
+service nginx stop
+/usr/local/bin/php-fpm
 
 Then change conf in nginx
