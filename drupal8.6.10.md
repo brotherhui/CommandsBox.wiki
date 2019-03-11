@@ -12,23 +12,37 @@ mv mirror php-7.3.3.tar.gz
 tar zxf php-7.3.3.tar.gz
 cd php-7.3.3
 
+https://blog.csdn.net/u011608531/article/details/50756112
 yum -y install libjpeg libjpeg-devel libpng libpng-devel freetype freetype-devel libxml2 libxml2-devel MySQL pcre-devel
 yum -y install curl-devel
 yum -y install libxslt-devel
+yum -y install postgresql-devel
+make clean
+./configure --with-mysqli \
+--with-gd \
+--enable-mysqlnd \
+--enable-opcache \
+--enable-mbstring \
+--with-pdo-mysql \
+--enable-fpm \
+--with-fpm-user=www-data \
+--with-fpm-group=www-data \
+--with-curl \
+--with-zlib \
+--with-mhash \
+--with-pgsql \
+--with-pdo-pgsql \
+--with-openssl
 
-./configure --enable-fpm --with-mysqli --with-gd
 make
 sudo make install
 
-yum -y install http://rpms.famillecollet.com/enterprise/remi-release-7.rpm && \
-    yum -y install \
-        httpd \
-        php73 php73-php php73-php-bcmath php73-php-common php73-php-gd php73-php-intl php73-php-json php73-php-mbstring php73-php-mcrypt php73-php-pgsql php73-php-mysqlnd php73-php-pdo php73-php-pecl-mysql php73-php-pecl-xmldiff php73-php-pecl-zip php73-php-xml php73-php-xmlrpc php73-php-opcache php73-runtime php73-php-pecl-crypto php73-php-process php73-php-cli
 
 cp php.ini-development /usr/local/php/php.ini
 cp /usr/local/etc/php-fpm.d/www.conf.default /usr/local/etc/php-fpm.d/www.conf
 cp sapi/fpm/php-fpm.conf /usr/local/etc/php-fpm.conf
 cp sapi/fpm/php-fpm /usr/local/bin
+vim /usr/local/php/php.ini
 Locate cgi.fix_pathinfo= and modify it as follows:
 cgi.fix_pathinfo=0
 
@@ -49,13 +63,10 @@ groupadd -g 33 www-data
 useradd -g www-data www-data -u 1000
 usermod -g root www-data
 
-Edit /usr/local/etc/php-fpm.conf document introduced * .conf part, change to the correct path include = / usr / local / etc / php-fpm.d / *. Conf
 vim /usr/local/etc/php-fpm.conf set path to 
-include = /usr/local/etc/php-fpm.d/*. Conf
+include = /usr/local/etc/php-fpm.d/*.conf
 
 If there is no /usr/local/etc/php-fpm.d directory, create the directory.
-
-
 The php-fpm service can now be started:
 
 /usr/local/bin/php-fpm
