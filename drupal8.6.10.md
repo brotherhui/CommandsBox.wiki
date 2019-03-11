@@ -205,28 +205,31 @@ tar zxf drupal-8.6.10.tar.gz
 
 根据这个https://www.drupal.org/docs/user_guide/en/install-manual.html
 cd /root/drupal8.6.10/drupal-8.6.10
-php core/scripts/drupal quick-start standard
+cp -R * /etc/nginx/html
 
-可能得到这个错误
-In install.core.inc line 2289:
-  PHP extensions: Disabled
-  Array
+然后确保drupal.conf像这样
+server {
+        listen 9090;
 
-解决这个问题：
+        root html;
+        index index.php index.html index.htm;
 
-vi /usr/local/php/php.ini
-zend_extension=php_opcache to the end the file.
+        location / {
+                try_files $uri @rewrite;
+        }
 
-On the same php.ini file, remove the ';' from the following settings:
+        location @rewrite {
+                rewrite ^/(.*)$ /index.php?q=$1;
+        }
 
-opcache.enable=1
-opcache.memory_consumption=64 
-opcache.max_wasted_percentage=5
-opcache.use_cwd=1
+        location ~ \.php$ {
+                fastcgi_split_path_info ^(.+\.php)(/.+)$;
+                fastcgi_pass 127.0.0.1:9000;
+                fastcgi_index index.php;
+                include fastcgi_params;
+                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name
+;
+        }
 
-ps aux| grep fpm
-kill all fpm processers
-service nginx stop
-/usr/local/bin/php-fpm
+}
 
-Then change conf in nginx
