@@ -113,7 +113,7 @@ kubectl config set-credentials admin-${VPC_NAME} \
 #### Create the context
 kubectl config set-context ${VPC_NAME}-k8s --cluster=${VPC_NAME}-k8s --user=admin-${VPC_NAME}
 
-
+#启动一个pod, 可以从这个pod进去操作其他pod
 kubectl run --namespace xxx-system test --restart=Never --rm --tty -i --image java:8-jdk --command -- bash
 
 
