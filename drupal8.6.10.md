@@ -1,5 +1,7 @@
 #Centos环境中的安装
+```
 1. 安装nginx
+please follow this https://github.com/brotherhui/CommandsBox/wiki/nginx
 2. 建立drupal的路径
 mkdir drupal8.6.10
 3. 安装PHP-http://php.net/manual/en/install.unix.nginx.php
@@ -36,6 +38,10 @@ user = www-data
 group = www-data
 
 
+# add user and group
+groupadd -g 33 www-data
+useradd -g www-data www-data -u 1000
+
 Edit /usr/local/etc/php-fpm.conf document introduced * .conf part, change to the correct path include = / usr / local / etc / php-fpm.d / *. Conf
 vim /usr/local/etc/php-fpm.conf set path to 
 include = /usr/local/etc/php-fpm.d/*. Conf
@@ -48,31 +54,105 @@ The php-fpm service can now be started:
 /usr/local/bin/php-fpm
 This guide will not configure php-fpm any further, if you are interested in further configuring php-fpm then please consult the documentation.
 
+ ps aux | grep php
+
+
+4. 配置nginx和php的关联
+
 Nginx must now be configured to support the processing of PHP applications:
 
-vim /usr/local/nginx/conf/nginx.conf
-Modify the default location block to be aware it must attempt to serve .php files:
+vim /etc/nginx/conf/nginx.conf
+make sure the nginx.conf is looks like this:
 
-location / {
-    root   html;
-    index  index.php index.html index.htm;
+Modify the default location block to be aware it must attempt to serve .php files:
+user  www-data;
+worker_processes  auto;
+
+error_log  /var/log/nginx/error.log warn;
+pid        /var/run/nginx.pid;
+
+events {
+    worker_connections  1024;
+    use epoll;
+    multi_accept on;
 }
+
+
+http {
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                      '$status $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for"';
+
+    access_log  /var/log/nginx/access.log  main;
+    #access_log off;
+    sendfile    on;
+    tcp_nopush  on;
+    tcp_nodelay on;
+    keepalive_timeout  120s 120s;
+    keepalive_requests 10000;
+    gzip off;
+    #gzip on;
+    #gzip_min_length 10240;
+    #gzip_proxied expired no-cache no-store private auth;
+    #gzip_types text/plain text/css text/xml text/javascript application/x-javas
+cript application/json application/xml;
+    #gzip_disable msie6;
+    #proxy_buffering on;
+
+    open_file_cache max=200000 inactive=20s;
+    open_file_cache_valid 30s;
+    open_file_cache_min_uses 2;
+    open_file_cache_errors on;
+    include /etc/nginx/conf.d/*.conf;
+
+    client_body_buffer_size  128k;
+    client_header_buffer_size 3m;
+    client_body_timeout   5s;
+    client_header_timeout 5s;
+
+    sendfile_max_chunk 0;
+    vhost_traffic_status_zone;
+}
+
 The next step is to ensure that .php files are passed to the PHP-FPM backend. Below the commented default PHP location block, enter the following:
 
-location ~* \.php$ {
-    fastcgi_index   index.php;
-    fastcgi_pass    127.0.0.1:9000;
-    include         fastcgi_params;
-    fastcgi_param   SCRIPT_FILENAME    $document_root$fastcgi_script_name;
-    fastcgi_param   SCRIPT_NAME        $fastcgi_script_name;
+Then added a new conf into conf.d
+server {
+    listen      9090;
+    server_name  localhost;
+
+    #charset koi8-r;
+    #access_log  /var/log/nginx/host.access.log  main;
+
+    location / {
+        root   html;
+        index  index.php index.html index.htm;
+    }
+
+    location ~ \.php$ {
+         fastcgi_index   index.php;
+         fastcgi_pass    127.0.0.1:9000;
+         include         fastcgi_params;
+         fastcgi_param   SCRIPT_FILENAME    $document_root$fastcgi_script_name;
+         fastcgi_param   SCRIPT_NAME        $fastcgi_script_name;
+
+    }
+
 }
+
+
 Restart Nginx.
 
-sudo /usr/local/nginx/sbin/nginx -s stop
-sudo /usr/local/nginx/sbin/nginx
-Create a test file
+service nginx restart
 
-rm /usr/local/nginx/html/index.html
-echo "<?php phpinfo(); ?>" >> /usr/local/nginx/html/index.php
+Create a test file
+rm /etc/nginx/html/index.html
+echo "<?php phpinfo(); ?>" >> /etc/nginx/html/index.php
+curl http://localhost:9090
+到这一步以后php的环境就配好了
+```
 
 
