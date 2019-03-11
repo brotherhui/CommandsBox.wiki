@@ -155,6 +155,18 @@ curl http://localhost:9090
 到这一步以后php的环境就配好了
 ```
 5. 安装postgresql
-https://www.drupal.org/docs/8/install/step-3-create-a-database#create-a-database-using-postgresql
+1、添加RPM
+yum install https://download.postgresql.org/pub/repos/yum/9.5/redhat/rhel-7-x86_64/pgdg-centos95-9.5-2.noarch.rpm
+2、安装PostgreSQL 9.5
+yum install postgresql95-server postgresql95-contrib
+3、初始化数据库
+/usr/pgsql-9.5/bin/postgresql95-setup initdb
+4、设置开机自启动
+systemctl enable postgresql-9.5.service
+5、启动服务
+systemctl start postgresql-9.5.service
+6、查看版本
+psql --version
+
 
 
