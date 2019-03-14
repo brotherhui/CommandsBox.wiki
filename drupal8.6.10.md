@@ -25,7 +25,7 @@ psql --version
 7、修改密码
 su - postgres
 psql -U postgres
-ALTER USER postgres WITH PASSWORD '123456'
+ALTER USER postgres WITH PASSWORD '123456';
 \q 退出
 exit
 
@@ -38,8 +38,8 @@ vi /var/lib/pgsql/9.5/data/pg_hba.conf
 
 修改如下内容，信任指定服务器连接
 # IPv4 local connections:
-host    all            all      127.0.0.1/32      ident
-host    all            all      192.168.137.1/32（需要连接的服务器IP）  trust
+#host    all            all      127.0.0.1/32      ident
+#host    all            all      192.168.137.1/32（需要连接的服务器IP）  trust
 host    all            all      0.0.0.0/0（用密码登陆）  md5
 10、重启
 systemctl restart postgresql-9.5.service
@@ -47,7 +47,7 @@ systemctl restart postgresql-9.5.service
 11. 创建一个drupal数据库
 su - postgres
 psql -U postgres
-createdb --encoding=UNICODE --owner=postgres drupal
+createdb --encoding=UNICODE --owner=postgres drupal;
 \q
 exit
 
