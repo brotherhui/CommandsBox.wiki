@@ -1,7 +1,15 @@
 #Centos环境中的安装
 https://www.drupal.org/docs/8/install
 ```
-5. 安装postgresql
+1. 建立drupal的路径
+mkdir drupal8.6.10
+cd drupal8.6.10
+
+##################################
+####### install postgresql #######
+##################################
+
+安装postgresql
 1、添加RPM
 yum install https://download.postgresql.org/pub/repos/yum/9.5/redhat/rhel-7-x86_64/pgdg-centos95-9.5-2.noarch.rpm
 2、安装PostgreSQL 9.5
@@ -24,6 +32,7 @@ exit
 8、开启远程访问
 vi /var/lib/pgsql/9.5/data/postgresql.conf
 修改#listen_addresses = 'localhost'  为  listen_addresses='*'
+
 9、信任远程连接
 vi /var/lib/pgsql/9.5/data/pg_hba.conf
 
@@ -42,12 +51,16 @@ createdb --encoding=UNICODE --owner=postgres drupal
 \q
 exit
 
-
+##################################
+#######    install nginx   #######
+##################################
 1. 安装nginx
 please follow this https://github.com/brotherhui/CommandsBox/wiki/nginx
-2. 建立drupal的路径
-mkdir drupal8.6.10
-3. 安装PHP-http://php.net/manual/en/install.unix.nginx.php
+
+##################################
+#######     install php    #######
+##################################
+3. 安装PHP -http://php.net/manual/en/install.unix.nginx.php
 从这里找一个最新的镜像 http://php.net/get/php-7.3.3.tar.gz/from/a/mirror
 wget http://au1.php.net/get/php-7.3.3.tar.gz/from/this/mirror
 mv mirror php-7.3.3.tar.gz
@@ -75,10 +88,8 @@ make clean
 --with-pgsql=/usr/pgsql-9.5/ \
 --with-pdo-pgsql \
 --with-openssl
-
 make
 sudo make install
-
 
 cp php.ini-development /usr/local/php/php.ini
 cp /usr/local/etc/php-fpm.d/www.conf.default /usr/local/etc/php-fpm.d/www.conf
@@ -89,42 +100,33 @@ Locate cgi.fix_pathinfo= and modify it as follows:
 cgi.fix_pathinfo=0
 
 php-fpm.conf must be modified to specify that php-fpm must run as the user www-data and the group www-data before we can start the service:
-
 vim /usr/local/etc/php-fpm.d/www.conf
 Find and modify the following:
-
-; Unix user/group of processes
-; Note: The user is mandatory. If the group is not set, the default user's group
-;       will be used.
 user = www-data
 group = www-data
-
 
 # add user and group
 groupadd -g 33 www-data
 useradd -g www-data www-data -u 1000
 usermod -g root www-data
 
-vim /usr/local/etc/php-fpm.conf set path to 
+vim /usr/local/etc/php-fpm.conf
+Set path to 
 include = /usr/local/etc/php-fpm.d/*.conf
 
-If there is no /usr/local/etc/php-fpm.d directory, create the directory.
-The php-fpm service can now be started:
+Start php-fpm:
 
 /usr/local/bin/php-fpm
-This guide will not configure php-fpm any further, if you are interested in further configuring php-fpm then please consult the documentation.
+ps aux | grep php
 
- ps aux | grep php
-
-
-4. 配置nginx和php的关联
-
-Nginx must now be configured to support the processing of PHP applications:
+###################################
+#######    nginx and php    #######
+###################################
+配置nginx和php的关联
 
 vim /etc/nginx/conf/nginx.conf
 make sure the nginx.conf is looks like this:
 
-Modify the default location block to be aware it must attempt to serve .php files:
 user  www-data;
 worker_processes  auto;
 
