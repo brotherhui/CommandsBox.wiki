@@ -47,7 +47,8 @@ systemctl restart postgresql-9.5.service
 11. 创建一个drupal数据库
 su - postgres
 psql -U postgres
-createdb --encoding=UNICODE --owner=postgres drupal;
+//createdb --encoding=UNICODE --owner=postgres drupal;
+create database drupal OWNER postgres;
 \q
 exit
 
