@@ -15,3 +15,6 @@ CentOS系统安装NTP校时包：
 
 dos2unix entrypoint.sh
 sed -i 's/^M//g' entrypoint.sh
+
+
+tree -d -L 3
