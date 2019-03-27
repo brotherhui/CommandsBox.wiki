@@ -5,5 +5,8 @@ https://github.com/christabor/flask_jsondash
 https://github.com/plotly/react-plotly.js
 https://github.com/plotly/react-chart-editor
 
-# charts
+# charts, BPM图
 http://resources.jointjs.com/demos/charts
+
+# NOde节点啥的
+https://github.com/jagenjo/litegraph.js
