@@ -10,3 +10,4 @@ http://resources.jointjs.com/demos/charts
 
 # NOde节点啥的
 https://github.com/jagenjo/litegraph.js
+http://tamats.com/projects/litegraph/demo/
