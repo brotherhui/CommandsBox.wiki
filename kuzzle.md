@@ -23,5 +23,7 @@ http://192.168.135.111:7512/?pretty
 3. install admin console
 git clone https://github.com/kuzzleio/kuzzle-admin-console
 npm install
+npm rebuild node-sass
+npm run prepublishOnly
 npm start
 http://localhost:3000
