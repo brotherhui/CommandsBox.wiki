@@ -1,5 +1,7 @@
 ```
-
+https://github.com/kuzzleio/kuzzle
+他是一个直接可用的中间件， 内置了elastic, redis。 提供了基本的CRUD, 通知订阅， 用户管理， 登陆能力。 可以基于这个服务进行快速的开发。
+比如聊天室， 共享画图等。
 1. requirements:
 # nodejs
 curl --silent --location https://rpm.nodesource.com/setup_6.x | bash -
