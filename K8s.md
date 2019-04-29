@@ -169,3 +169,5 @@ spec:
 
 ```
 
+kubectl create secret tls custom-tls-cert --key /path/to/tls.key --cert /path/to/tls.crt
+
