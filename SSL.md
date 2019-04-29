@@ -209,3 +209,6 @@ server {
                 try_files $uri $uri/ =404;
         }
 }
+
+
+cat sfd-qa.crt | base64 | tr -d "\n" > crt
