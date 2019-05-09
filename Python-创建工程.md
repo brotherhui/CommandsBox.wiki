@@ -1,8 +1,13 @@
 ```
 最终目录结构
-test -
+test - controller
+     - service
+     - domain
+     - db
      - venv
      - requirement.txt
+     - app.py
+     - setting.py
 1. 创建一个工程路径
 mkdir test
 cd test
@@ -16,5 +21,7 @@ pip install
 pip freeze > requirement.txt
 6. 如果已经有现成的
 pip install -r requirement.txt
+
+
 
 
