@@ -1,3 +1,7 @@
+# docker
+
+https://jenkins.io/zh/doc/book/installing/
+
 ## 安装
 添加yum repos，然后安装
 sudo wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat/jenkins.repo
