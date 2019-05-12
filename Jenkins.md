@@ -28,9 +28,9 @@ docker run \
   -p 50000:50000 \
   -v /docker/jenkins:/var/jenkins_home \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  -e JENKINS_OPTS="--prefix=/jenkins" \
   jenkinsci/blueocean
 
+  -e JENKINS_OPTS="--prefix=/jenkins" \
 
 docker restart jenkins-blueocean
 
