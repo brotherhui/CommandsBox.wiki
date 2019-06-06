@@ -14,4 +14,5 @@ https://www.daocloud.io/mirror
 curl -sSL https://get.daocloud.io/daotools/set_mirror.sh | sh -s http://f1361db2.m.daocloud.io
 service docker restart
 
-
+清理垃圾镜像
+docker rmi $(docker images -q)
