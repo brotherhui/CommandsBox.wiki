@@ -21,3 +21,7 @@ grep -e mount -e ext4 -lR /var/log 2> /dev/null
 
 
 tree -d -L 3
+
+查看磁盘io
+apt install sysstat
+iostat -x l
