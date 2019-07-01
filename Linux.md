@@ -16,5 +16,8 @@ CentOS系统安装NTP校时包：
 dos2unix entrypoint.sh
 sed -i 's/^M//g' entrypoint.sh
 
+查看mount的日志
+grep -e mount -e ext4 -lR /var/log 2> /dev/null
+
 
 tree -d -L 3
