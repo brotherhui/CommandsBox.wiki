@@ -185,7 +185,6 @@ The next step is to ensure that .php files are passed to the PHP-FPM backend. Be
 Then added a new conf into conf.d
 server {
     listen      9090;
-    server_name  localhost;
 
     #charset koi8-r;
     #access_log  /var/log/nginx/host.access.log  main;
@@ -228,11 +227,17 @@ tar zxf drupal-8.6.10.tar.gz
 cd /root/drupal8.6.10/drupal-8.6.10
 cp -R * /etc/nginx/html
 
+cd /root/drupal8.6.10/drupal-8.6.10/sites/default
+cp default.settings.php settings.php
+chmod 777 settings.php
+
+
+
 然后确保drupal.conf像这样
 server {
         listen 9090;
 
-        root html;
+        root /root/drupal8.6.10/drupal-8.6.10;
         index index.php index.html index.htm;
 
         location / {
