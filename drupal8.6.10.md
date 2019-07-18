@@ -68,6 +68,13 @@ mv mirror php-7.3.3.tar.gz
 tar zxf php-7.3.3.tar.gz
 cd php-7.3.3
 
+
+PHP OPCODE CACHING
+Not enabled
+PHP OPcode caching can improve your site's performance considerably. It is highly recommended to have OPcache installed on your server.
+
+
+
 https://blog.csdn.net/u011608531/article/details/50756112
 yum -y install libjpeg libjpeg-devel libpng libpng-devel freetype freetype-devel libxml2 libxml2-devel MySQL pcre-devel
 yum -y install curl-devel
