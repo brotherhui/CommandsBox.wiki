@@ -8,7 +8,9 @@ https://medium.com/@djphenaproxima/ive-been-using-behat-wrong-this-whole-time-ce
 ```
 ## Behat实践
 1. Install composer
+```
 curl -s https://getcomposer.org/installer | php
+```
 2. install drupal
 在根目录下准备composer.json
 ```
@@ -23,13 +25,28 @@ curl -s https://getcomposer.org/installer | php
 }
 ```
 3. 安装drupal
+```
 php composer.phar install
+```
+
+4. 安装网站
+```
+bash-4.4$ bin/drush site-install --db-url=mysql://drupal:drupal@db:3306/drupal --site-name="huntertest" --account-name="admin" --account-pass="admin" --existing-config
+
+ You are about to DROP all tables in your 'drupal' database. Do you want to continue? (yes/no) [yes]:
+ > yes
+
+ [notice] Starting Drupal installation. This takes a while.
+ [success] Installation complete.
+```
 4. 如果遇到内存超限的问题， 需要调整php.ini的这个参数, 
+```
 用这个命令检查当前php占用内存大小， 
 bash-4.4$ php -r "echo ini_get('memory_limit').PHP_EOL;"
 512M
 然后换成
 memory_limit = -1
+```
 
 5. create behat.yml
 ```
