@@ -50,14 +50,14 @@ default:
     Drupal\DrupalExtension:
       blackbox: ~
 ```
-6. 
+6. bin/behat --init
 ```
 bash-4.4$ bin/behat --init
 +d features - place your *.feature files here
 +d features/bootstrap - place your context classes here
 +f features/bootstrap/FeatureContext.php - place your definitions, transformations and hooks here
 ```
-7.
+7. bin/behat -dl
 ```
 bash-4.4$ bin/behat -dl
 default | Given I am an anonymous user
