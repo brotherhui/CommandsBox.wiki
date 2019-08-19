@@ -26,3 +26,5 @@ docker rmi -f $(docker images -q)
 
 
 systemctl start docker
+
+docker-compose up --force-recreate
