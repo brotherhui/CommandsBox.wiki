@@ -16,3 +16,6 @@ service docker restart
 
 清理垃圾镜像
 docker rmi -f $(docker images -q)
+
+
+systemctl start docker
