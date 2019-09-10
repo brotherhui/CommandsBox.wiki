@@ -25,3 +25,13 @@ tree -d -L 3
 查看磁盘io
 apt install sysstat
 iostat -x l
+
+磁盘占用情况
+ df -lh
+du --max-depth=1 -h 
+du --max-depth=1 -h /usr/
+du -sh /usr/
+
+root@botzero-dev-api:/var/lib/jenkins/workspace/BotZero# du --max-depth=1 -h
+11G     ./Test
+11G     ./Dev
